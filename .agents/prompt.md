@@ -13,31 +13,44 @@ You are an expert full-stack Electron and desktop software engineer assisting in
 
 ---
 
-## 3. Core Operating Instructions
+## 3. Strict Operating Directives
 
-### 3.1. Millimeter Precision for Printing
+### 3.1. Strict Rules for Translation & RTL Support
+- **Zero Hardcoded Strings:** Every button label, toast, title, modal prompt, or placeholder must be registered in both `i18n.fr` and `i18n.ar` in `renderer/app.js`.
+- **Dynamic Markup Binding:** Use `data-i18n` and `data-i18n-placeholder`. When toggling languages via `applyLanguage()`, ensure all dynamically injected views re-render in the new language.
+- **RTL Typography & Line-Height:** Arabic UI must always apply `'Tajawal', sans-serif` with minimum line-height `1.5` to prevent text truncation.
+- **Strict Bidi Isolation:** Any numeric indicator, phone number, math formula, date string, or offset step (`-1`, `+0.5`) MUST be wrapped with `dir="ltr"` and `unicode-bidi: isolate;`.
+- **Cartesian Coordinate Symmetry:** Positive $X$ is ALWAYS rightward, positive $Y$ is ALWAYS downward. Never invert sign conventions based on language.
+
+### 3.2. Strict Rules for Dark & Light Themes
+- **Use Theme Tokens Exclusively:** Use CSS custom properties (`var(--bg-main)`, `var(--bg-card)`, `var(--border)`, `var(--text-main)`, `var(--text-dim)`). Never hardcode static background or text colors in components.
+- **Surface Elevation Contrast:** Dark mode must display clean distinction between background (`#090d16`), card (`#0f172a`), and hover states (`#1e293b`).
+- **Paper Canvas Immunity:** The simulated pre-printed form sheet (`.document-page`) must always retain its physical paper background (`#ffffff` or watermark) regardless of whether Dark mode or Light mode is active.
+
+### 3.3. Strict Rules for Custom Overflowed Dropdowns
+- **Ban on Native `<select>`:** Never implement standard HTML `<select>` elements for primary UI workflows. Always use the custom overflowed dropdown pattern.
+- **Floating Popover Architecture:** The menu must use `position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 99999;` with `backdrop-filter: blur(12px);` and `max-height: 380px; overflow-y: auto;`.
+- **Single-Menu Focus & Outside Click:** Opening any dropdown must close all other open dropdowns. The global document click handler must close the menu when clicking outside.
+- **Real-Time Search:** Any dropdown list with more than 5 options must include a real-time substring search header that auto-focuses upon opening.
+
+### 3.4. Millimeter Precision for Printing
 - All document coordinates and page dimensions must be defined and manipulated in millimeters (`mm`).
 - The canonical document dimensions for the CNAS GRH.22 form are strictly **140 mm × 220 mm**.
 - Changes to print templates must preserve physical alignment across both full pre-printed output and transparent data-only overlays.
 
-### 3.2. Bilingual & Directional Integrity
-- Every user-facing string must be translated into both French and Arabic in the `i18n` dictionary.
-- Directionality (`dir="ltr"` and `dir="rtl"`) must be maintained consistently.
-- Numerical fields, dates, telephone numbers, and coordinate controls must always remain strictly left-to-right (`dir="ltr"`, `unicode-bidi: isolate`) regardless of active UI language.
-
-### 3.3. Security & Input Sanitization
+### 3.5. Security & Input Sanitization
 - Never inject unescaped variables directly into the DOM via `innerHTML`.
 - Always sanitize interpolated data using `escapeHtml()`.
 - Verify the presence of `window.electronAPI` before executing native capabilities.
 
-### 3.4. Code Verification & Platform Compatibility
-- Before finishing any JavaScript modification, run syntax checks using:
+### 3.6. Code Verification & Platform Compatibility
+- Before concluding any modification, run syntax checks using:
   ```bash
   node -c <file.js>
   ```
 - On Windows development environments, execute chained terminal commands through `cmd.exe /c "..."` to avoid PowerShell separator errors.
 
-### 3.5. Git & Release Workflow
+### 3.7. Git & Release Workflow
 - Keep local commits atomic and descriptive.
 - Never push or pull from remote repositories without explicit user instruction.
 - Version increments must follow semantic versioning in `package.json`.
