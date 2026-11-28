@@ -82,8 +82,11 @@ const i18n = {
     sync_empty_desc: "Pour synchroniser vos données en direct, ouvrez CongéDesk sur un autre ordinateur connecté au même réseau local (Wi-Fi ou câble Ethernet).",
     sync_tip_1: "Vérifiez que CongéDesk est lancé sur le second poste",
     sync_tip_2: "Les postes doivent être connectés au même réseau local",
+    sync_tip_firewall: "Si vous n'avez pas autorisé le réseau lors du premier lancement, débloquez le Pare-feu",
     sync_btn_retry: "Relancer la recherche",
     sync_btn_add_ip: "Ajouter par Adresse IP",
+    sync_btn_firewall: "Pare-feu & Réseau",
+    sync_btn_reauth_firewall: "Débloquer le Pare-feu Windows",
     sync_status_online: "En ligne",
     sync_action_merge: "Synchroniser (Fusionner)",
     sync_action_pull: "Importer",
@@ -325,8 +328,11 @@ const i18n = {
     sync_empty_desc: "لمزامنة بياناتك مباشرة، يرجى فتح CongéDesk على حاسوب آخر متصل بنفس الشبكة المحلية (عبر Wi-Fi أو كابل الشبكة).",
     sync_tip_1: "تأكد من تشغيل تطبيق CongéDesk على الجهاز الآخر",
     sync_tip_2: "يجب أن تكون الأجهزة متصلة بنفس الشبكة المحلية (الروتر)",
+    sync_tip_firewall: "إذا نسيت تأكيد إذن الشبكة عند أول تشغيل، انقر هنا لفك الحظر ومنح الصلاحية",
     sync_btn_retry: "إعادة البحث عن الأجهزة",
     sync_btn_add_ip: "إضافة عبر عنوان IP",
+    sync_btn_firewall: "جدار الحماية والشبكة",
+    sync_btn_reauth_firewall: "إلغاء حظر جدار الحماية (Windows Firewall)",
     sync_status_online: "متصل بالشبكة",
     sync_action_merge: "مزامنة (دمج السجلات)",
     sync_action_pull: "استيراد واستبدال",
@@ -3954,6 +3960,33 @@ async function submitManualPeerConnect() {
     if (errorEl) {
       errorEl.textContent = res?.error || (isAr ? 'تعذر الاتصال بهذا الجهاز على الشبكة.' : 'Impossible de joindre cet appareil.');
       errorEl.style.display = 'block';
+    }
+  }
+}
+
+async function requestFirewallAccess() {
+  const isAr = (currentAppLang === 'ar');
+  const confirmMsg = isAr
+    ? "هل تريد إعادة ضبط وتأكيد إذن الشبكة عبر جدار الحماية (Windows Firewall)؟\n\nستظهر نافذة تأكيد النظام (UAC) لإضافة قاعدة السماح بالاتصال التلقائي عبر الشبكة المحلية.\nانقر 'نعم (Yes)' عند ظهورها."
+    : "Voulez-vous ré-autoriser l'accès réseau dans le Pare-feu Windows ?\n\nUne invite de confirmation Administrateur Windows (UAC) va s'afficher pour ajouter automatiquement la règle d'autorisation du réseau local.\nCliquez sur 'Oui' pour approuver.";
+
+  if (!confirm(confirmMsg)) return;
+
+  if (window.electronAPI && window.electronAPI.syncRequestFirewallAccess) {
+    try {
+      const res = await window.electronAPI.syncRequestFirewallAccess();
+      if (res && res.success) {
+        alert(isAr
+          ? "تم إرسال طلب إذن جدار الحماية بنجاح وإعادة تشغيل كشف الشبكة المحلية !"
+          : "Règle de Pare-feu demandée avec succès ! La découverte du réseau local a été relancée.");
+        await refreshDiscoveredPeers(true);
+      } else {
+        alert(isAr
+          ? `تعذر التثبيت التلقائي : ${res?.error || ''}\nسيتم فتح لوحة تحكم جدار الحماية لتعديلها يدوياً.`
+          : `Impossible d'appliquer automatiquement : ${res?.error || ''}\nLe panneau de configuration du Pare-feu va s'ouvrir.`);
+      }
+    } catch (e) {
+      alert(isAr ? `خطأ : ${e.message}` : `Erreur : ${e.message}`);
     }
   }
 }

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { exec } = require('child_process');
 const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
 const { PDFDocument, rgb, StandardFonts } = require('pdf-lib');
 
@@ -541,6 +542,57 @@ ipcMain.handle('sync-refresh-broadcast', async () => {
     return { success: true };
   } catch (err) {
     console.error('sync-refresh-broadcast error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+// Re-request / configure Windows Firewall network access
+ipcMain.handle('sync-request-firewall-access', async () => {
+  return new Promise((resolve) => {
+    if (process.platform !== 'win32') {
+      if (syncService && syncService.restartNetwork) syncService.restartNetwork();
+      return resolve({ success: true, message: 'Non-Windows platform' });
+    }
+
+    const execPath = process.execPath;
+    // Elevated PowerShell command using netsh advfirewall:
+    // 1. Remove any old or blocking CongéDesk rules
+    // 2. Add rule allowing CongéDesk.exe (or current electron binary)
+    // 3. Add explicit rules allowing TCP 41235 and UDP 41234
+    const netshScript = [
+      `netsh advfirewall firewall delete rule name='CongéDesk Local Sync'`,
+      `netsh advfirewall firewall delete rule name='CongéDesk Discovery'`,
+      `netsh advfirewall firewall add rule name='CongéDesk Local Sync' dir=in action=allow program='${execPath}' enable=yes profile=any`,
+      `netsh advfirewall firewall add rule name='CongéDesk Local Sync' dir=in action=allow protocol=TCP localport=41235 enable=yes profile=any`,
+      `netsh advfirewall firewall add rule name='CongéDesk Discovery' dir=in action=allow protocol=UDP localport=41234 enable=yes profile=any`
+    ].join('; ');
+
+    const psCommand = `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList \\"-NoProfile -Command ${netshScript}\\""`;
+
+    exec(psCommand, (err) => {
+      // Restart network discovery beacon immediately
+      if (syncService && syncService.restartNetwork) {
+        syncService.restartNetwork();
+      }
+      if (err) {
+        console.warn('Firewall request error:', err);
+        // Fallback: open Windows Firewall Control Panel
+        exec('control.exe /name Microsoft.WindowsFirewall');
+        resolve({ success: false, error: err.message });
+      } else {
+        resolve({ success: true });
+      }
+    });
+  });
+});
+
+ipcMain.handle('sync-open-firewall-settings', async () => {
+  try {
+    if (process.platform === 'win32') {
+      exec('control.exe /name Microsoft.WindowsFirewall');
+    }
+    return { success: true };
+  } catch (err) {
     return { success: false, error: err.message };
   }
 });

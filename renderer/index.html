@@ -753,6 +753,9 @@
             </div>
           </div>
           <div class="page-actions-group">
+            <button class="btn btn-secondary" onclick="requestFirewallAccess()" title="Débloquer les autorisations réseau dans le Pare-feu Windows">
+              <i class="ti ti-shield-check"></i> <span data-i18n="sync_btn_firewall">Pare-feu & Réseau</span>
+            </button>
             <button class="btn btn-secondary" onclick="openManualPeerModal()">
               <i class="ti ti-network"></i> <span data-i18n="sync_btn_manual">Connexion Manuelle (IP)</span>
             </button>
@@ -839,6 +842,10 @@
               <i class="ti ti-check-circle" style="color: var(--primary);"></i>
               <span data-i18n="sync_tip_2">Les postes doivent être connectés au même réseau local</span>
             </div>
+            <div class="sync-tip-row">
+              <i class="ti ti-shield-alert" style="color: #f59e0b;"></i>
+              <span data-i18n="sync_tip_firewall">Si vous n'avez pas autorisé le réseau lors du premier lancement, débloquez le Pare-feu</span>
+            </div>
           </div>
 
           <div class="sync-empty-actions">
@@ -847,6 +854,9 @@
             </button>
             <button class="btn btn-primary btn-lg" onclick="openManualPeerModal()">
               <i class="ti ti-plus"></i> <span data-i18n="sync_btn_add_ip">Ajouter par Adresse IP</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="requestFirewallAccess()" style="border-color: rgba(37, 99, 235, 0.35);">
+              <i class="ti ti-shield-lock" style="color: var(--primary);"></i> <span data-i18n="sync_btn_reauth_firewall">Débloquer le Pare-feu Windows</span>
             </button>
           </div>
         </div>

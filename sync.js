@@ -214,6 +214,23 @@ class SyncService {
     }
   }
 
+  restartNetwork() {
+    try {
+      if (this.broadcastTimer) clearInterval(this.broadcastTimer);
+      if (this.cleanupTimer) clearInterval(this.cleanupTimer);
+      if (this.udpSocket) {
+        try { this.udpSocket.close(); } catch (e) {}
+        this.udpSocket = null;
+      }
+      this.peers.clear();
+      this.startUdpDiscovery();
+      return true;
+    } catch (e) {
+      console.error('Error restarting sync network:', e);
+      return false;
+    }
+  }
+
   sendBroadcast(type = 'ANNOUNCE') {
     if (!this.udpSocket) return;
     try {

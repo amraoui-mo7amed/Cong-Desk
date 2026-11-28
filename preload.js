@@ -37,6 +37,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   syncWithPeer: (options) => ipcRenderer.invoke('sync-with-peer', options),
   syncPullPeer: (options) => ipcRenderer.invoke('sync-pull-peer', options),
   syncPushPeer: (options) => ipcRenderer.invoke('sync-push-peer', options),
-  syncRefreshBroadcast: () => ipcRenderer.invoke('sync-refresh-broadcast')
+  syncRefreshBroadcast: () => ipcRenderer.invoke('sync-refresh-broadcast'),
+  syncRequestFirewallAccess: () => ipcRenderer.invoke('sync-request-firewall-access'),
+  syncOpenFirewallSettings: () => ipcRenderer.invoke('sync-open-firewall-settings')
 });
 
