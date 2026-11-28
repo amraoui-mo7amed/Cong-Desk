@@ -20,7 +20,11 @@ const i18n = {
     nav_home: "Accueil",
     nav_directors: "Directeurs",
     nav_history: "Historique",
+    nav_sync: "Synchronisation",
     nav_settings: "Paramètres",
+    stab_security: "Sécurité & Accès",
+    htab_leaves: "Titres de Congé",
+    htab_prints: "Historique des Impressions",
 
     home_badge: "Caisse Nationale des Assurances Sociales",
     home_title: "Portail CongéDesk — Gestion des Congés CNAS GRH.22",
@@ -60,6 +64,69 @@ const i18n = {
     th_balance: "Nouveau Solde",
     th_actions: "Actions",
     history_empty: "Aucun titre de congé enregistré dans l'historique pour le moment.",
+
+    // Network Sync
+    sync_title: "Synchronisation Réseau Local (LAN)",
+    sync_sub: "Partage et synchronisation en direct des bases de données CongéDesk entre ordinateurs du même réseau",
+    sync_btn_manual: "Connexion Manuelle (IP)",
+    sync_btn_discover: "Rechercher les Appareils",
+    sync_my_badge: "Mon Appareil (Cette Machine)",
+    sync_status_host: "Hôte Actif",
+    sync_chip_port: "Port :",
+    sync_my_stat_emp: "Directeurs / Employés",
+    sync_my_stat_leaves: "Titres de Congé",
+    sync_my_stat_prints: "Impressions Enregistrées",
+    sync_detected_title: "Appareils CongéDesk Détectés sur le Réseau",
+    sync_auto_hint: "Découverte automatique active via UDP & HTTP",
+    sync_empty_title: "Aucun autre appareil CongéDesk détecté",
+    sync_empty_desc: "Pour synchroniser vos données en direct, ouvrez CongéDesk sur un autre ordinateur connecté au même réseau local (Wi-Fi ou câble Ethernet).",
+    sync_tip_1: "Vérifiez que CongéDesk est lancé sur le second poste",
+    sync_tip_2: "Les postes doivent être connectés au même réseau local",
+    sync_btn_retry: "Relancer la recherche",
+    sync_btn_add_ip: "Ajouter par Adresse IP",
+    sync_status_online: "En ligne",
+    sync_action_merge: "Synchroniser (Fusionner)",
+    sync_action_pull: "Importer",
+    sync_action_push: "Envoyer",
+    sync_modal_manual_title: "Connexion Manuelle par IP",
+    sync_modal_manual_desc: "Saisissez l'adresse IP locale de l'autre poste CongéDesk pour vous y connecter directement sans passer par la détection automatique UDP.",
+    sync_modal_ip_label: "Adresse IP Locale (ex: 192.168.1.50)",
+    sync_modal_port_label: "Port (par défaut: 41235)",
+    sync_modal_btn_connect: "Se Connecter",
+
+    // Security & Password Protection
+    sec_title: "Protection par Mot de Passe",
+    sec_desc: "Sécurisez l'accès à CongéDesk avec un mot de passe. Lorsqu'activé, l'application se verrouille automatiquement au démarrage et peut être verrouillée à tout moment depuis le menu latéral.",
+    sec_toggle_lbl: "Activer la protection par mot de passe",
+    sec_toggle_desc: "Bloque l'accès à l'application dès l'ouverture jusqu'à la saisie du mot de passe.",
+    sec_status_enabled: "Actif",
+    sec_status_disabled: "Désactivé",
+    sec_btn_change: "Changer le mot de passe",
+    sec_btn_lock_now: "Verrouiller maintenant",
+    lock_title: "CongéDesk — Accès Sécurisé",
+    lock_sub: "Veuillez saisir votre mot de passe pour déverrouiller l'application",
+    lock_placeholder: "Entrez le mot de passe...",
+    modal_pwd_title: "Définir un mot de passe",
+    modal_pwd_desc: "Entrez un mot de passe pour protéger le démarrage et l'accès à CongéDesk.",
+    modal_pwd_old_lbl: "Mot de passe actuel",
+    modal_pwd_old_ph: "Entrez le mot de passe actuel",
+    modal_pwd_new_lbl: "Nouveau mot de passe",
+    modal_pwd_new_ph: "Entrez votre mot de passe",
+    modal_pwd_confirm_lbl: "Confirmer le mot de passe",
+    modal_pwd_confirm_ph: "Retapez le mot de passe",
+
+    // Print History
+    print_th_date: "Date & Heure",
+    print_th_agent: "Bénéficiaire / Agent",
+    print_th_agency: "Structure / Wilaya",
+    print_th_doctype: "Type de Document",
+    print_th_target: "Cible / Support",
+    print_th_period: "Période & Jours",
+    print_th_status: "Statut",
+    print_th_actions: "Actions",
+    print_search_placeholder: "Rechercher une impression (agent, document...)",
+    print_empty: "Aucune impression enregistrée dans la base de données.",
+    print_det_title: "Détails Complets de l'Impression",
 
     // Settings Page
     settings_title: "Paramètres & Configuration de l'Application",
@@ -196,7 +263,11 @@ const i18n = {
     nav_home: "الرئيسية",
     nav_directors: "المدراء",
     nav_history: "سجل العطل",
+    nav_sync: "المزامنة الشبكية",
     nav_settings: "الإعدادات",
+    stab_security: "الأمان وكلمة المرور",
+    htab_leaves: "سندات العطل",
+    htab_prints: "سجل عمليات الطباعة",
 
     home_badge: "الصندوق الوطني للتأمينات الاجتماعية للعمال الأجراء",
     home_title: "بوابة إجازاتي — تسيير العطل وإصدار سند العطلة كناس GRH.22",
@@ -236,6 +307,69 @@ const i18n = {
     th_balance: "الرصيد المتبقي",
     th_actions: "الإجراءات",
     history_empty: "لا توجد سندات عطل مسجلة في التاريخ حتى الآن.",
+
+    // Network Sync
+    sync_title: "المزامنة عبر الشبكة المحلية (LAN)",
+    sync_sub: "مشاركة ومزامنة قواعد بيانات CongéDesk بين الحواسيب المتصلة بنفس الشبكة المحلية في الوقت الفعلي",
+    sync_btn_manual: "اتصال يدوي عبر IP",
+    sync_btn_discover: "البحث عن الأجهزة",
+    sync_my_badge: "جهازي (هذا الحاسوب)",
+    sync_status_host: "مضيف نشط",
+    sync_chip_port: "المنفذ :",
+    sync_my_stat_emp: "المدراء / الموظفون",
+    sync_my_stat_leaves: "سندات العطل",
+    sync_my_stat_prints: "عمليات الطباعة",
+    sync_detected_title: "أجهزة CongéDesk المكتشفة على الشبكة",
+    sync_auto_hint: "البحث التلقائي قيد التشغيل عبر الشبكة",
+    sync_empty_title: "لم يتم العثور على أي جهاز CongéDesk آخر",
+    sync_empty_desc: "لمزامنة بياناتك مباشرة، يرجى فتح CongéDesk على حاسوب آخر متصل بنفس الشبكة المحلية (عبر Wi-Fi أو كابل الشبكة).",
+    sync_tip_1: "تأكد من تشغيل تطبيق CongéDesk على الجهاز الآخر",
+    sync_tip_2: "يجب أن تكون الأجهزة متصلة بنفس الشبكة المحلية (الروتر)",
+    sync_btn_retry: "إعادة البحث عن الأجهزة",
+    sync_btn_add_ip: "إضافة عبر عنوان IP",
+    sync_status_online: "متصل بالشبكة",
+    sync_action_merge: "مزامنة (دمج السجلات)",
+    sync_action_pull: "استيراد واستبدال",
+    sync_action_push: "إرسال إلى هذا الجهاز",
+    sync_modal_manual_title: "الاتصال اليدوي عبر عنوان IP",
+    sync_modal_manual_desc: "أدخل عنوان IP المحلي للجهاز الآخر للاتصال به ومزامنته مباشرة دون انتظار الكشف التلقائي.",
+    sync_modal_ip_label: "عنوان IP المحلي (مثال: 192.168.1.50)",
+    sync_modal_port_label: "رقم المنفذ (الافتراضي: 41235)",
+    sync_modal_btn_connect: "الاتصال الآن",
+
+    // Security & Password Protection
+    sec_title: "حماية التطبيق بكلمة المرور",
+    sec_desc: "تأمين وحماية الوصول إلى CongéDesk بكلمة مرور. عند التفعيل، يتم قفل التطبيق تلقائياً عند التشغيل أو عند طلب القفل الفوري.",
+    sec_toggle_lbl: "تفعيل الحماية بكلمة المرور",
+    sec_toggle_desc: "قفل التطبيق ومنع الدخول إليه إلا بعد إدخال كلمة المرور الصحيحة.",
+    sec_status_enabled: "مفعل ومحمي",
+    sec_status_disabled: "معطل",
+    sec_btn_change: "تغيير كلمة المرور",
+    sec_btn_lock_now: "قفل التطبيق الآن",
+    lock_title: "CongéDesk — وصول محمي وآمن",
+    lock_sub: "يرجى إدخال كلمة المرور لفتح التطبيق ومتابعة العمل",
+    lock_placeholder: "أدخل كلمة المرور...",
+    modal_pwd_title: "تعيين كلمة المرور",
+    modal_pwd_desc: "أدخل كلمة المرور لحماية وتشغيل تطبيق CongéDesk.",
+    modal_pwd_old_lbl: "كلمة المرور الحالية",
+    modal_pwd_old_ph: "أدخل كلمة المرور الحالية",
+    modal_pwd_new_lbl: "كلمة المرور الجديدة",
+    modal_pwd_new_ph: "أدخل كلمة المرور الجديدة",
+    modal_pwd_confirm_lbl: "تأكيد كلمة المرور",
+    modal_pwd_confirm_ph: "أعد كتابة كلمة المرور",
+
+    // Print History
+    print_th_date: "التاريخ والوقت",
+    print_th_agent: "المستفيد / العون",
+    print_th_agency: "الهيكل / الولاية",
+    print_th_doctype: "نوع الوثيقة",
+    print_th_target: "الوجهة / وسيلة الإخراج",
+    print_th_period: "الفترة والمدة",
+    print_th_status: "الحالة",
+    print_th_actions: "الإجراءات",
+    print_search_placeholder: "بحث في سجل الطباعة (الموظف، الوثيقة...)",
+    print_empty: "لا توجد أي عمليات طباعة مسجلة في قاعدة البيانات حالياً.",
+    print_det_title: "التفاصيل الكاملة لعملية الطباعة",
 
     // Settings Page
     settings_title: "إعدادات وتخصيص التطبيق",
@@ -423,7 +557,13 @@ function applyLanguage(lang) {
 
   filterAndRenderDirectors();
   if (currentView === 'home') updateHomeDashboard();
-  if (currentView === 'history') renderHistoryTable();
+  if (currentView === 'history') {
+    renderHistoryTable();
+    if (typeof renderPrintRecordsTable === 'function') renderPrintRecordsTable();
+  }
+  if (typeof renderDiscoveredPeers === 'function') renderDiscoveredPeers();
+  if (typeof updateSecurityUI === 'function') updateSecurityUI();
+  if (typeof loadLocalSyncInfo === 'function') loadLocalSyncInfo();
   updateSidebarToggleIcon();
   setDrawerLanguage(currentDocLang);
 }
@@ -466,10 +606,14 @@ window.addEventListener('DOMContentLoaded', async () => {
   // 5. Load directors and leave history from SQLite
   await loadEmployees();
   await loadHistory();
+  await loadPrintRecords();
   loadAppSettings();
   updateHomeDashboard();
 
-  // 6. Drawer real-time inputs
+  // 6. Security on launch
+  await checkAppSecurityOnLaunch();
+
+  // 7. Drawer real-time inputs
   const inputs = document.querySelectorAll('.input-ctrl');
   inputs.forEach(inp => {
     inp.addEventListener('input', () => {
@@ -491,7 +635,7 @@ function switchAppView(view) {
   if (activeNav) activeNav.classList.add('active');
 
   // Toggle pages
-  const pages = ['home', 'directors', 'history', 'settings'];
+  const pages = ['home', 'directors', 'history', 'settings', 'sync'];
   pages.forEach(p => {
     const pageEl = document.getElementById(`page-${p}`);
     if (pageEl) {
@@ -509,6 +653,10 @@ function switchAppView(view) {
     updateHomeDashboard();
   } else if (view === 'history') {
     renderHistoryTable();
+    renderPrintRecordsTable();
+  } else if (view === 'sync') {
+    loadLocalSyncInfo();
+    refreshDiscoveredPeers(false);
   }
 }
 
@@ -708,6 +856,8 @@ async function loadHistory() {
     leaveHistory = await window.electronAPI.getLeaveHistory();
     const issuedEl = document.getElementById('kpi-issued-titles');
     if (issuedEl) issuedEl.textContent = leaveHistory.length;
+    const countEl = document.getElementById('leave-records-count');
+    if (countEl) countEl.textContent = leaveHistory.length;
     updateHomeDashboard();
   }
 }
@@ -2894,9 +3044,42 @@ async function printDocument(dataOnly = true, isTestPage = false) {
   const htmlContent = generatePrintHTML(dataOnly, isTestPage);
   // If printing on 140x220mm official paper directly, let Chromium honor CSS @page size 140mm 220mm
   const pageSize = (dataOnly && feed === 'official_140x220') ? undefined : 'A4';
-  const res = await window.electronAPI.printDocument({ htmlContent, dataOnly, pageSize });
+
+  const formData = getFormData();
+  const printRecord = {
+    document_type: isTestPage 
+      ? 'Page de Test Calibrage' 
+      : (dataOnly ? 'Données Seules (Papier Officiel)' : 'Titre Complet GRH.22'),
+    employee_id: formData.employeeId || null,
+    agent_name: formData.agent_name || (isTestPage ? 'TEST ALIGNEMENT IMPRIMANTE' : ''),
+    agency: formData.agency || (activeEmployee ? activeEmployee.agency : ''),
+    code_wilaya: formData.code_wilaya || (activeEmployee ? activeEmployee.code_wilaya : ''),
+    grade: formData.grade || '',
+    service: formData.service || '',
+    leave_days: Number(formData.leave_days || 0),
+    dep_date: formData.dep_date || '',
+    ret_date: formData.ret_date || '',
+    leave_address: formData.leave_address || '',
+    location: formData.location || '',
+    sign_date: formData.date || '',
+    director: formData.director || '',
+    prev_balance: Number(formData.prev_balance || 0),
+    cur_entitlement: Number(formData.cur_entitlement || 0),
+    tot_entitlement: Number(formData.tot_entitlement || 0),
+    leave_granted: Number(formData.leave_granted || 0),
+    new_balance: Number(formData.new_balance || 0),
+    paper_feed: feed,
+    page_size: (dataOnly && feed === 'official_140x220') ? '140x220mm' : 'A4',
+    data_only: dataOnly ? 1 : 0,
+    output_target: 'Imprimante Système',
+    status: 'success'
+  };
+
+  const res = await window.electronAPI.printDocument({ htmlContent, dataOnly, pageSize, printRecord });
   if (res && res.error) {
     alert("Erreur d'impression : " + res.error);
+  } else {
+    await loadPrintRecords();
   }
 }
 
@@ -2917,9 +3100,38 @@ async function saveAsPDF(dataOnly = false) {
   const feed = printSettings.paper_feed || 'official_140x220';
   const htmlContent = generatePrintHTML(dataOnly);
   const pageSize = (dataOnly && feed === 'official_140x220') ? undefined : 'A4';
-  const res = await window.electronAPI.savePDF({ htmlContent, defaultName, dataOnly, pageSize });
+
+  const printRecord = {
+    document_type: dataOnly ? 'Export PDF (Données Seules)' : 'Export PDF Complet GRH.22',
+    employee_id: data.employeeId || null,
+    agent_name: data.agent_name || '',
+    agency: data.agency || (activeEmployee ? activeEmployee.agency : ''),
+    code_wilaya: data.code_wilaya || (activeEmployee ? activeEmployee.code_wilaya : ''),
+    grade: data.grade || '',
+    service: data.service || '',
+    leave_days: Number(data.leave_days || 0),
+    dep_date: data.dep_date || '',
+    ret_date: data.ret_date || '',
+    leave_address: data.leave_address || '',
+    location: data.location || '',
+    sign_date: data.date || '',
+    director: data.director || '',
+    prev_balance: Number(data.prev_balance || 0),
+    cur_entitlement: Number(data.cur_entitlement || 0),
+    tot_entitlement: Number(data.tot_entitlement || 0),
+    leave_granted: Number(data.leave_granted || 0),
+    new_balance: Number(data.new_balance || 0),
+    paper_feed: feed,
+    page_size: (dataOnly && feed === 'official_140x220') ? '140x220mm' : 'A4',
+    data_only: dataOnly ? 1 : 0,
+    output_target: defaultName,
+    status: 'success'
+  };
+
+  const res = await window.electronAPI.savePDF({ htmlContent, defaultName, dataOnly, pageSize, printRecord });
   if (res && res.success) {
     alert(`Document PDF enregistré avec succès :\n${res.filePath}`);
+    await loadPrintRecords();
   } else if (res && res.error) {
     alert("Erreur: " + res.error);
   }
@@ -2978,4 +3190,770 @@ function escapeHtml(str) {
 function escapeJsStr(str) {
   if (str === null || str === undefined) return '';
   return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+// ====================================================
+// SECURITY & PASSWORD PROTECTION
+// ====================================================
+let appSecuritySettings = { passwordEnabled: false, hasPassword: false };
+let pwdModalMode = 'set'; // 'set' | 'change' | 'disable'
+
+async function checkAppSecurityOnLaunch() {
+  if (!window.electronAPI || !window.electronAPI.getSecuritySettings) return;
+  try {
+    appSecuritySettings = await window.electronAPI.getSecuritySettings();
+    updateSecurityUI();
+    if (appSecuritySettings.passwordEnabled) {
+      lockAppNow();
+    }
+  } catch (err) {
+    console.error('Error checking app security:', err);
+  }
+}
+
+function updateSecurityUI() {
+  const toggle = document.getElementById('security-pwd-toggle');
+  const badge = document.getElementById('security-status-badge');
+  const actionsBox = document.getElementById('security-actions-box');
+  const lockBtn = document.getElementById('sidebar-lock-btn');
+
+  const enabled = Boolean(appSecuritySettings.passwordEnabled);
+  const isAr = (currentAppLang === 'ar');
+  if (toggle) toggle.checked = enabled;
+  if (badge) {
+    badge.textContent = enabled ? (isAr ? 'مفعل ومحمي' : 'Actif') : (isAr ? 'معطل' : 'Désactivé');
+    badge.className = `badge-status ${enabled ? 'badge-enabled' : 'badge-disabled'}`;
+  }
+  if (actionsBox) actionsBox.style.display = enabled ? 'flex' : 'none';
+  if (lockBtn) lockBtn.style.display = enabled ? 'flex' : 'none';
+}
+
+function lockAppNow() {
+  const lockScreen = document.getElementById('app-lock-screen');
+  const input = document.getElementById('lock-input-pwd');
+  const errorMsg = document.getElementById('lock-error-msg');
+  if (lockScreen) {
+    lockScreen.style.display = 'flex';
+  }
+  if (errorMsg) {
+    errorMsg.style.display = 'none';
+    errorMsg.textContent = '';
+  }
+  if (input) {
+    input.value = '';
+    setTimeout(() => input.focus(), 100);
+  }
+}
+
+async function submitUnlockApp() {
+  const input = document.getElementById('lock-input-pwd');
+  const errorMsg = document.getElementById('lock-error-msg');
+  const pwd = input ? input.value : '';
+  const isAr = (currentAppLang === 'ar');
+
+  if (!pwd) {
+    if (errorMsg) {
+      errorMsg.textContent = isAr ? 'يرجى إدخال كلمة المرور.' : 'Veuillez saisir votre mot de passe.';
+      errorMsg.style.display = 'block';
+    }
+    return;
+  }
+
+  if (window.electronAPI && window.electronAPI.verifyPassword) {
+    const res = await window.electronAPI.verifyPassword(pwd);
+    if (res && res.authorized) {
+      const lockScreen = document.getElementById('app-lock-screen');
+      if (lockScreen) lockScreen.style.display = 'none';
+      if (input) input.value = '';
+      if (errorMsg) errorMsg.style.display = 'none';
+    } else {
+      if (errorMsg) {
+        errorMsg.textContent = isAr ? 'كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.' : 'Mot de passe incorrect. Veuillez réessayer.';
+        errorMsg.style.display = 'block';
+      }
+      if (input) {
+        input.classList.add('lock-error-shake');
+        setTimeout(() => input.classList.remove('lock-error-shake'), 400);
+        input.select();
+      }
+    }
+  } else {
+    document.getElementById('app-lock-screen').style.display = 'none';
+  }
+}
+
+function onLockInputKey(event) {
+  if (event.key === 'Enter') {
+    submitUnlockApp();
+  }
+}
+
+function onSecurityToggleChanged() {
+  const toggle = document.getElementById('security-pwd-toggle');
+  const willEnable = toggle.checked;
+
+  if (willEnable) {
+    openPasswordModal('set');
+  } else {
+    openPasswordModal('disable');
+  }
+}
+
+function openPasswordModal(mode = 'set') {
+  pwdModalMode = mode;
+  const isAr = (currentAppLang === 'ar');
+  const modal = document.getElementById('modal-password-dialog');
+  const title = document.getElementById('modal-pwd-title');
+  const desc = document.getElementById('modal-pwd-desc');
+  const oldField = document.getElementById('modal-pwd-old-field');
+  const newGroup = document.getElementById('modal-pwd-new-group');
+  const newLabel = document.getElementById('modal-pwd-new-label');
+  const confirmField = document.getElementById('modal-pwd-confirm-field');
+  const oldInput = document.getElementById('modal-pwd-old');
+  const newInput = document.getElementById('modal-pwd-new');
+  const confirmInput = document.getElementById('modal-pwd-confirm');
+  const errorMsg = document.getElementById('modal-pwd-error');
+  const btnText = document.getElementById('modal-pwd-btn-text');
+
+  if (oldInput) oldInput.value = '';
+  if (newInput) newInput.value = '';
+  if (confirmInput) confirmInput.value = '';
+  if (errorMsg) errorMsg.style.display = 'none';
+
+  if (mode === 'set') {
+    if (title) title.textContent = isAr ? 'تعيين كلمة المرور' : 'Définir un Mot de Passe';
+    if (desc) desc.textContent = isAr ? 'أنشئ كلمة مرور لقفل وحماية الوصول إلى تطبيق CongéDesk.' : 'Créez un mot de passe pour verrouiller et protéger l\'accès à l\'application.';
+    if (oldField) oldField.style.display = 'none';
+    if (newGroup) newGroup.style.display = 'block';
+    if (newLabel) newLabel.textContent = isAr ? 'كلمة المرور الجديدة' : 'Nouveau mot de passe';
+    if (confirmField) confirmField.style.display = 'block';
+    if (btnText) btnText.textContent = isAr ? 'تفعيل الحماية' : 'Activer la Protection';
+  } else if (mode === 'change') {
+    if (title) title.textContent = isAr ? 'تغيير كلمة المرور' : 'Changer le Mot de Passe';
+    if (desc) desc.textContent = isAr ? 'أدخل كلمة المرور الحالية ثم اختر كلمة المرور الجديدة.' : 'Entrez votre mot de passe actuel puis choisissez votre nouveau mot de passe.';
+    if (oldField) oldField.style.display = 'block';
+    if (newGroup) newGroup.style.display = 'block';
+    if (newLabel) newLabel.textContent = isAr ? 'كلمة المرور الجديدة' : 'Nouveau mot de passe';
+    if (confirmField) confirmField.style.display = 'block';
+    if (btnText) btnText.textContent = isAr ? 'تحديث كلمة المرور' : 'Mettre à Jour';
+  } else if (mode === 'disable') {
+    if (title) title.textContent = isAr ? 'إلغاء تفعيل الحماية' : 'Désactiver la Protection';
+    if (desc) desc.textContent = isAr ? 'لإلغاء حماية التطبيق، يرجى تأكيد كلمة المرور الحالية.' : 'Pour désactiver la protection par mot de passe, confirmez votre mot de passe actuel.';
+    if (oldField) oldField.style.display = 'block';
+    if (newGroup) newGroup.style.display = 'none';
+    if (confirmField) confirmField.style.display = 'none';
+    if (btnText) btnText.textContent = isAr ? 'إلغاء الحماية' : 'Désactiver';
+  }
+
+  if (modal) modal.style.display = 'flex';
+}
+
+function openChangePasswordModal() {
+  openPasswordModal('change');
+}
+
+function closePasswordModal() {
+  const modal = document.getElementById('modal-password-dialog');
+  if (modal) modal.style.display = 'none';
+  const toggle = document.getElementById('security-pwd-toggle');
+  if (toggle) toggle.checked = Boolean(appSecuritySettings.passwordEnabled);
+}
+
+async function submitPasswordModal() {
+  const isAr = (currentAppLang === 'ar');
+  const errorMsg = document.getElementById('modal-pwd-error');
+  const oldInput = document.getElementById('modal-pwd-old');
+  const newInput = document.getElementById('modal-pwd-new');
+  const confirmInput = document.getElementById('modal-pwd-confirm');
+
+  const oldPwd = oldInput ? oldInput.value : '';
+  const newPwd = newInput ? newInput.value : '';
+  const confirmPwd = confirmInput ? confirmInput.value : '';
+
+  function showError(msg) {
+    if (errorMsg) {
+      errorMsg.textContent = msg;
+      errorMsg.style.display = 'block';
+    }
+  }
+
+  if (pwdModalMode === 'set') {
+    if (!newPwd || newPwd.trim().length === 0) {
+      showError(isAr ? 'يرجى إدخال كلمة المرور.' : 'Veuillez saisir un mot de passe.');
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      showError(isAr ? 'كلمتا المرور غير متطابقتين.' : 'Les deux mots de passe ne correspondent pas.');
+      return;
+    }
+    const res = await window.electronAPI.togglePassword({ enabled: true, password: newPwd.trim() });
+    if (res && res.success) {
+      appSecuritySettings = await window.electronAPI.getSecuritySettings();
+      updateSecurityUI();
+      closePasswordModal();
+      alert(isAr ? 'تم تفعيل الحماية بكلمة المرور بنجاح!' : 'Protection par mot de passe activée avec succès !');
+    } else {
+      showError(res?.error || (isAr ? 'خطأ أثناء الإعداد.' : 'Erreur lors de la configuration.'));
+    }
+  } else if (pwdModalMode === 'change') {
+    if (!oldPwd) {
+      showError(isAr ? 'يرجى إدخال كلمة المرور الحالية.' : 'Veuillez saisir le mot de passe actuel.');
+      return;
+    }
+    if (!newPwd || newPwd.trim().length === 0) {
+      showError(isAr ? 'يرجى إدخال كلمة المرور الجديدة.' : 'Veuillez saisir un nouveau mot de passe.');
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      showError(isAr ? 'كلمتا المرور الجديدتان غير متطابقتين.' : 'Les deux nouveaux mots de passe ne correspondent pas.');
+      return;
+    }
+    const res = await window.electronAPI.changePassword({ oldPassword: oldPwd, newPassword: newPwd.trim() });
+    if (res && res.success) {
+      appSecuritySettings = await window.electronAPI.getSecuritySettings();
+      updateSecurityUI();
+      closePasswordModal();
+      alert(isAr ? 'تم تحديث كلمة المرور بنجاح!' : 'Mot de passe mis à jour avec succès !');
+    } else {
+      showError(res?.error || (isAr ? 'كلمة المرور الحالية غير صحيحة.' : 'Mot de passe actuel incorrect.'));
+    }
+  } else if (pwdModalMode === 'disable') {
+    if (!oldPwd) {
+      showError(isAr ? 'يرجى إدخال كلمة المرور الحالية.' : 'Veuillez entrer votre mot de passe actuel.');
+      return;
+    }
+    const res = await window.electronAPI.togglePassword({ enabled: false, password: oldPwd });
+    if (res && res.success) {
+      appSecuritySettings = await window.electronAPI.getSecuritySettings();
+      updateSecurityUI();
+      closePasswordModal();
+      alert(isAr ? 'تم إلغاء تفعيل الحماية بكلمة المرور.' : 'Protection par mot de passe désactivée.');
+    } else {
+      showError(res?.error || (isAr ? 'كلمة المرور غير صحيحة.' : 'Mot de passe incorrect.'));
+    }
+  }
+}
+
+// ====================================================
+// PRINT RECORDS / DETAILS MODULE
+// ====================================================
+let allPrintRecords = [];
+let currentHistorySubtab = 'leaves'; // 'leaves' | 'prints'
+
+async function loadPrintRecords() {
+  if (!window.electronAPI || !window.electronAPI.getPrintRecords) return;
+  try {
+    allPrintRecords = await window.electronAPI.getPrintRecords();
+    const countEl = document.getElementById('print-records-count');
+    if (countEl) countEl.textContent = allPrintRecords.length;
+    renderPrintRecordsTable();
+  } catch (err) {
+    console.error('Error loading print records:', err);
+  }
+}
+
+function switchHistorySubtab(subtab) {
+  currentHistorySubtab = subtab;
+  const btnLeaves = document.getElementById('htab-btn-leaves');
+  const btnPrints = document.getElementById('htab-btn-prints');
+  const panelLeaves = document.getElementById('htab-panel-leaves');
+  const panelPrints = document.getElementById('htab-panel-prints');
+  const leavesActions = document.getElementById('leaves-actions-group');
+  const printsActions = document.getElementById('prints-actions-group');
+
+  if (subtab === 'leaves') {
+    btnLeaves?.classList.add('active');
+    btnPrints?.classList.remove('active');
+    if (panelLeaves) panelLeaves.style.display = 'block';
+    if (panelPrints) panelPrints.style.display = 'none';
+    if (leavesActions) leavesActions.style.display = 'flex';
+    if (printsActions) printsActions.style.display = 'none';
+    renderHistoryTable();
+  } else {
+    btnPrints?.classList.add('active');
+    btnLeaves?.classList.remove('active');
+    if (panelLeaves) panelLeaves.style.display = 'none';
+    if (panelPrints) panelPrints.style.display = 'block';
+    if (leavesActions) leavesActions.style.display = 'none';
+    if (printsActions) printsActions.style.display = 'flex';
+    renderPrintRecordsTable();
+  }
+}
+
+function renderPrintRecordsTable(recordsToRender = allPrintRecords) {
+  const tbody = document.getElementById('print-records-body');
+  const emptyState = document.getElementById('print-empty-state');
+  if (!tbody) return;
+
+  if (!recordsToRender || recordsToRender.length === 0) {
+    tbody.innerHTML = '';
+    if (emptyState) emptyState.style.display = 'flex';
+    return;
+  }
+  if (emptyState) emptyState.style.display = 'none';
+
+  const isAr = (currentAppLang === 'ar');
+
+  tbody.innerHTML = recordsToRender.map(p => {
+    const formattedDate = p.printed_at ? new Date(p.printed_at).toLocaleString(isAr ? 'ar-DZ' : 'fr-FR', {
+      dateStyle: 'short', timeStyle: 'short'
+    }) : '—';
+    const period = (p.dep_date && p.ret_date) 
+      ? (isAr ? `من ${escapeHtml(p.dep_date)} إلى ${escapeHtml(p.ret_date)}` : `Du ${escapeHtml(p.dep_date)} au ${escapeHtml(p.ret_date)}`)
+      : (p.leave_days ? `${p.leave_days} ${isAr ? 'يوماً' : 'jours'}` : '—');
+    const isSuccess = (p.status === 'success');
+    const docType = isAr ? 'سند عطلة GRH.22' : (p.document_type || 'Titre de Congé');
+    const target = isAr ? (p.output_target === 'Imprimante' ? 'طابعة' : escapeHtml(p.output_target)) : (p.output_target || 'Imprimante');
+    const statusText = isSuccess ? (isAr ? 'ناجح' : 'Succès') : (isAr ? 'فشل' : 'Échoué');
+
+    return `
+      <tr>
+        <td><i class="ti ti-clock" style="color: var(--text-dim); margin-${isAr ? 'left' : 'right'}: 4px;"></i>${formattedDate}</td>
+        <td><strong>${escapeHtml(p.agent_name || '—')}</strong></td>
+        <td>${escapeHtml(p.agency || p.service || (p.code_wilaya ? `${isAr ? 'ولاية' : 'Wilaya'} ${p.code_wilaya}` : '—'))}</td>
+        <td><span class="badge-status" style="background: rgba(37,99,235,0.1); color: var(--primary);">${escapeHtml(docType)}</span></td>
+        <td><small style="color: var(--text-dim);">${escapeHtml(target)}</small></td>
+        <td>${period} (${p.leave_days || 0} ${isAr ? 'ي' : 'j'})</td>
+        <td><span class="badge-status ${isSuccess ? 'badge-enabled' : 'badge-disabled'}">${statusText}</span></td>
+        <td>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn btn-sm btn-secondary" onclick="showPrintDetails('${p.id}')" title="${isAr ? 'عرض التفاصيل الكاملة' : 'Voir tous les détails'}">
+              <i class="ti ti-eye"></i>
+            </button>
+            <button class="btn btn-sm btn-danger-soft" onclick="deletePrintRecord('${p.id}')" title="${isAr ? 'حذف هذا السجل' : 'Supprimer ce journal'}">
+              <i class="ti ti-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function filterPrintRecords() {
+  const query = (document.getElementById('print-search-input')?.value || '').toLowerCase().trim();
+  if (!query) {
+    renderPrintRecordsTable(allPrintRecords);
+    return;
+  }
+  const filtered = allPrintRecords.filter(p => {
+    return (
+      (p.agent_name && p.agent_name.toLowerCase().includes(query)) ||
+      (p.agency && p.agency.toLowerCase().includes(query)) ||
+      (p.service && p.service.toLowerCase().includes(query)) ||
+      (p.document_type && p.document_type.toLowerCase().includes(query)) ||
+      (p.output_target && p.output_target.toLowerCase().includes(query)) ||
+      (p.code_wilaya && p.code_wilaya.toString().includes(query))
+    );
+  });
+  renderPrintRecordsTable(filtered);
+}
+
+function showPrintDetails(id) {
+  const p = allPrintRecords.find(item => item.id === id);
+  if (!p) return;
+
+  const content = document.getElementById('modal-print-details-content');
+  if (!content) return;
+
+  const isAr = (currentAppLang === 'ar');
+  const printedAt = p.printed_at ? new Date(p.printed_at).toLocaleString(isAr ? 'ar-DZ' : 'fr-FR') : '—';
+  const period = (p.dep_date && p.ret_date)
+    ? (isAr ? `من ${escapeHtml(p.dep_date)} إلى ${escapeHtml(p.ret_date)}` : `Du ${escapeHtml(p.dep_date)} au ${escapeHtml(p.ret_date)}`)
+    : (p.leave_days ? `${p.leave_days} ${isAr ? 'يوماً' : 'jours'}` : '—');
+  const docType = isAr ? 'سند عطلة GRH.22' : (p.document_type || 'Titre de Congé');
+  const target = isAr ? (p.output_target === 'Imprimante' ? 'طابعة' : escapeHtml(p.output_target)) : (p.output_target || 'Imprimante');
+  const modeTxt = p.data_only 
+    ? (isAr ? 'بيانات شفافة فقط' : 'Données transparentes seules') 
+    : (isAr ? 'الوثيقة الكاملة' : 'Document complet');
+  const paperFeedTxt = escapeHtml(p.paper_feed || (isAr ? 'افتراضي' : 'Standard'));
+  const pageSizeTxt = escapeHtml(p.page_size || 'A4');
+
+  content.innerHTML = `
+    <div class="print-receipt-grid">
+      <div class="print-receipt-item span-2" style="background: rgba(37,99,235,0.06); border-color: rgba(37,99,235,0.2);">
+        <span class="print-receipt-lbl">${isAr ? 'نوع الوثيقة والإجراء' : 'Type de Document & Action'}</span>
+        <span class="print-receipt-val" style="color: var(--primary); font-size: 15px;">
+          <i class="ti ti-file-certificate"></i> ${escapeHtml(docType)}
+        </span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'تاريخ ووقت الطباعة' : 'Date & Heure d\'Impression'}</span>
+        <span class="print-receipt-val">${printedAt}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'المعرف الفريد (ID)' : 'Identifiant Unique (ID)'}</span>
+        <span class="print-receipt-val" style="font-family: monospace; font-size: 12px;">${escapeHtml(p.id)}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'المستفيد (المدير / العون)' : 'Bénéficiaire (Directeur / Agent)'}</span>
+        <span class="print-receipt-val">${escapeHtml(p.agent_name || '—')}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'الوكالة / الهيكل' : 'Agence / Structure'}</span>
+        <span class="print-receipt-val">${escapeHtml(p.agency || p.service || '—')} ${p.code_wilaya ? `(${isAr ? 'ولاية' : 'Wilaya'} ${p.code_wilaya})` : ''}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'الرتبة / الوظيفة' : 'Grade / Fonction'}</span>
+        <span class="print-receipt-val">${escapeHtml(p.grade || '—')}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'المدة الممنوحة' : 'Durée Accordée'}</span>
+        <span class="print-receipt-val" style="color: var(--primary); font-size: 15px;">${p.leave_days || 0} ${isAr ? 'أيام' : 'Jours'}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'فترة العطلة' : 'Période du Congé'}</span>
+        <span class="print-receipt-val">${period}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'العنوان خلال العطلة' : 'Adresse Durant le Congé'}</span>
+        <span class="print-receipt-val">${escapeHtml(p.leave_address || '—')}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'الرصيد السابق (المتبقي)' : 'Solde Antérieur (Reliquat)'}</span>
+        <span class="print-receipt-val">${p.prev_balance ?? '—'} ${isAr ? 'ي' : 'j'}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'الحق السنوي' : 'Droit Annuel'}</span>
+        <span class="print-receipt-val">${p.cur_entitlement ?? 30} ${isAr ? 'ي' : 'j'}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'المجموع المتاح' : 'Total Disponible'}</span>
+        <span class="print-receipt-val">${p.tot_entitlement ?? '—'} ${isAr ? 'ي' : 'j'}</span>
+      </div>
+
+      <div class="print-receipt-item">
+        <span class="print-receipt-lbl">${isAr ? 'الرصيد المتبقي الجديد' : 'Nouveau Solde Restant'}</span>
+        <span class="print-receipt-val" style="color: #10b981; font-size: 15px;">${p.new_balance ?? '—'} ${isAr ? 'ي' : 'j'}</span>
+      </div>
+
+      <div class="print-receipt-item span-2">
+        <span class="print-receipt-lbl">${isAr ? 'الوجهة والإعدادات التقنية' : 'Cible & Paramètres Techniques'}</span>
+        <span class="print-receipt-val">
+          <strong>${isAr ? 'الوجهة' : 'Destination'} :</strong> ${escapeHtml(target)} | 
+          <strong>${isAr ? 'الوضع' : 'Mode'} :</strong> ${modeTxt} | 
+          <strong>${isAr ? 'تغذية الورق' : 'Alimentation papier'} :</strong> ${paperFeedTxt} | 
+          <strong>${isAr ? 'الحجم' : 'Format'} :</strong> ${pageSizeTxt}
+        </span>
+      </div>
+    </div>
+  `;
+
+  const modal = document.getElementById('modal-print-details');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closePrintDetailsModal() {
+  const modal = document.getElementById('modal-print-details');
+  if (modal) modal.style.display = 'none';
+}
+
+async function deletePrintRecord(id) {
+  const isAr = (currentAppLang === 'ar');
+  if (!confirm(isAr ? "هل تريد حذف هذا السجل من تاريخ الطباعة؟" : "Voulez-vous supprimer cette entrée de l'historique d'impression ?")) return;
+  if (window.electronAPI && window.electronAPI.deletePrintRecord) {
+    await window.electronAPI.deletePrintRecord(id);
+    await loadPrintRecords();
+  }
+}
+
+async function confirmClearPrintHistory() {
+  const isAr = (currentAppLang === 'ar');
+  if (!confirm(isAr ? "تنبيه : هل تريد حقاً مسح كامل سجل عمليات الطباعة؟ هذا الإجراء لا يمكن التراجع عنه." : "Attention : voulez-vous vraiment effacer TOUT l'historique des impressions ? Cette action est irréversible.")) return;
+  if (window.electronAPI && window.electronAPI.clearPrintRecords) {
+    await window.electronAPI.clearPrintRecords();
+    await loadPrintRecords();
+  }
+}
+
+function exportPrintHistoryCSV() {
+  const isAr = (currentAppLang === 'ar');
+  if (allPrintRecords.length === 0) {
+    alert(isAr ? "لا توجد أي عمليات طباعة مسجلة لتصديرها." : "Aucune impression à exporter.");
+    return;
+  }
+  const headers = ['Date_Heure', 'Document', 'Agent', 'Wilaya_Agence', 'Jours', 'Date_Depart', 'Date_Reprise', 'Solde_Restant', 'Cible', 'Statut'];
+  const rows = allPrintRecords.map(p => [
+    p.printed_at || '',
+    `"${(p.document_type || '').replace(/"/g, '""')}"`,
+    `"${(p.agent_name || '').replace(/"/g, '""')}"`,
+    `"${(p.agency || p.service || '').replace(/"/g, '""')}"`,
+    p.leave_days || 0,
+    p.dep_date || '',
+    p.ret_date || '',
+    p.new_balance || 0,
+    `"${(p.output_target || '').replace(/"/g, '""')}"`,
+    p.status || ''
+  ]);
+
+  const csvContent = "\uFEFF" + [headers.join(';'), ...rows.map(e => e.join(';'))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", `congedesk_historique_impressions_${Date.now()}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ====================================================
+// LAN DATABASE SYNC MODULE
+// ====================================================
+let localSyncInfo = null;
+let discoveredPeers = [];
+
+async function loadLocalSyncInfo() {
+  if (!window.electronAPI || !window.electronAPI.syncGetMyInfo) return;
+  try {
+    localSyncInfo = await window.electronAPI.syncGetMyInfo();
+    if (localSyncInfo) {
+      const isAr = (currentAppLang === 'ar');
+      const nameEl = document.getElementById('sync-my-name');
+      const ipVal = document.getElementById('sync-my-ip-val');
+      const portVal = document.getElementById('sync-my-port-val');
+      const statEmp = document.getElementById('sync-my-stat-emp');
+      const statLeaves = document.getElementById('sync-my-stat-leaves');
+      const statPrints = document.getElementById('sync-my-stat-prints');
+
+      if (nameEl) nameEl.textContent = localSyncInfo.deviceName || (isAr ? 'جهاز CongéDesk' : 'Poste CongéDesk');
+      if (ipVal) {
+        const ips = (localSyncInfo.ips || []).join(', ');
+        ipVal.textContent = ips || '127.0.0.1';
+      }
+      if (portVal) {
+        portVal.textContent = localSyncInfo.httpPort || 41235;
+      }
+      if (statEmp) statEmp.textContent = localSyncInfo.stats?.employees || employees.length || 0;
+      if (statLeaves) statLeaves.textContent = localSyncInfo.stats?.leaves || leaveHistory.length || 0;
+      if (statPrints) statPrints.textContent = localSyncInfo.stats?.prints || allPrintRecords.length || 0;
+    }
+  } catch (err) {
+    console.error('Error loading local sync info:', err);
+  }
+}
+
+async function refreshDiscoveredPeers(userTriggered = false) {
+  if (!window.electronAPI || !window.electronAPI.syncGetPeers) return;
+
+  const refreshIcon = document.getElementById('sync-refresh-icon');
+  const retryIcon = document.getElementById('sync-retry-icon');
+  if (userTriggered) {
+    if (refreshIcon) refreshIcon.classList.add('rotating');
+    if (retryIcon) retryIcon.classList.add('rotating');
+  }
+
+  try {
+    if (userTriggered && window.electronAPI.syncRefreshBroadcast) {
+      await window.electronAPI.syncRefreshBroadcast();
+    }
+    discoveredPeers = await window.electronAPI.syncGetPeers();
+    renderDiscoveredPeers();
+    await loadLocalSyncInfo();
+  } catch (err) {
+    console.error('Error refreshing discovered peers:', err);
+  } finally {
+    if (userTriggered) {
+      setTimeout(() => {
+        if (refreshIcon) refreshIcon.classList.remove('rotating');
+        if (retryIcon) retryIcon.classList.remove('rotating');
+      }, 600);
+    }
+  }
+}
+
+function renderDiscoveredPeers() {
+  const container = document.getElementById('sync-peers-container');
+  const emptyState = document.getElementById('sync-peers-empty');
+  const countBadge = document.getElementById('sync-peer-count-badge');
+  if (!container) return;
+
+  const count = discoveredPeers ? discoveredPeers.length : 0;
+  if (countBadge) countBadge.textContent = count;
+
+  if (count === 0) {
+    container.innerHTML = '';
+    if (emptyState) emptyState.style.display = 'flex';
+    return;
+  }
+  if (emptyState) emptyState.style.display = 'none';
+
+  const isAr = (currentAppLang === 'ar');
+
+  container.innerHTML = discoveredPeers.map(peer => {
+    const stats = peer.stats || { employees: '—', leaves: '—', prints: '—' };
+    const safeName = escapeHtml(peer.deviceName || 'CongéDesk');
+    const safeIp = escapeHtml(peer.ip);
+    const port = peer.httpPort || 41235;
+
+    return `
+      <div class="sync-peer-card">
+        <div>
+          <div class="sync-peer-header">
+            <div class="sync-peer-info">
+              <div class="sync-peer-icon">
+                <i class="ti ti-device-desktop"></i>
+              </div>
+              <div>
+                <h4 class="sync-peer-name">${safeName}</h4>
+                <div class="sync-peer-ip" dir="ltr">
+                  <span class="pulse-dot"></span>${safeIp}:${port}
+                </div>
+              </div>
+            </div>
+            <span class="badge-status badge-enabled">${isAr ? 'متصل' : 'En ligne'}</span>
+          </div>
+
+          <div class="sync-peer-stats">
+            <div>
+              <span class="sync-peer-stat-label">${isAr ? 'المدراء' : 'Directeurs'}</span>
+              <span class="sync-peer-stat-val">${stats.employees ?? '—'}</span>
+            </div>
+            <div>
+              <span class="sync-peer-stat-label">${isAr ? 'سندات العطل' : 'Congés'}</span>
+              <span class="sync-peer-stat-val">${stats.leaves ?? '—'}</span>
+            </div>
+            <div>
+              <span class="sync-peer-stat-label">${isAr ? 'الطباعة' : 'Impressions'}</span>
+              <span class="sync-peer-stat-val">${stats.prints ?? '—'}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-peer-actions">
+          <button class="btn btn-primary" onclick="syncWithPeer('${safeIp}', ${port}, '${escapeJsStr(safeName)}')" title="${isAr ? 'دمج السجلات بين الجهازين في الاتجاهين' : 'Fusionne intelligemment les deux bases de données'}">
+            <i class="ti ti-refresh"></i> <span>${isAr ? 'مزامنة (دمج)' : 'Synchroniser (Fusionner)'}</span>
+          </button>
+          <button class="btn btn-secondary" onclick="pullFromPeer('${safeIp}', ${port}, '${escapeJsStr(safeName)}')" title="${isAr ? 'استبدال البيانات المحلية بنسخة هذا الجهاز' : 'Remplace la base locale par celle de cet appareil'}">
+            <i class="ti ti-download"></i> <span>${isAr ? 'استيراد' : 'Importer'}</span>
+          </button>
+          <button class="btn btn-secondary" onclick="pushToPeer('${safeIp}', ${port}, '${escapeJsStr(safeName)}')" title="${isAr ? 'إرسال بياناتك المحلية وتطبيقها على هذا الجهاز' : 'Envoie votre base locale vers cet appareil'}">
+            <i class="ti ti-upload"></i> <span>${isAr ? 'إرسال' : 'Envoyer'}</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function syncWithPeer(ip, port, name) {
+  const isAr = (currentAppLang === 'ar');
+  const confirmMsg = isAr
+    ? `هل تريد مزامنة ودمج قاعدة البيانات مع "${name}" (${ip}:${port}) ؟\nسيتم تبادل السجلات الجديدة في كلا الاتجاهين بأمان.`
+    : `Voulez-vous synchroniser et fusionner la base de données avec "${name}" (${ip}:${port}) ?\nLes nouvelles fiches et les derniers congés seront partagés dans les deux sens.`;
+
+  if (!confirm(confirmMsg)) return;
+
+  try {
+    const res = await window.electronAPI.syncWithPeer({ ip, port });
+    if (res && res.success) {
+      const successMsg = isAr
+        ? `تمت المزامنة بنجاح مع "${name}" !\n\nنتيجة الدمج المحلي:\n• المدراء / الموظفون : ${res.localMerged.employeesCount}\n• سندات العطل : ${res.localMerged.leaveCount}\n• سجلات الطباعة : ${res.localMerged.printsCount}`
+        : `Synchronisation réussie avec "${name}" !\n\nRésultat du rapprochement local :\n• Directeurs / Employés : ${res.localMerged.employeesCount}\n• Congés : ${res.localMerged.leaveCount}\n• Impressions : ${res.localMerged.printsCount}`;
+      alert(successMsg);
+      await loadEmployees();
+      await loadHistory();
+      await loadPrintRecords();
+      await refreshDiscoveredPeers(false);
+    } else {
+      alert(isAr ? `فشل المزامنة : ${res?.error || 'تعذر الاتصال'}` : `Erreur de synchronisation : ${res?.error || 'Échec de connexion'}`);
+    }
+  } catch (e) {
+    alert(isAr ? `خطأ أثناء المزامنة : ${e.message}` : `Erreur de synchronisation : ${e.message}`);
+  }
+}
+
+async function pullFromPeer(ip, port, name) {
+  const isAr = (currentAppLang === 'ar');
+  const confirmMsg = isAr
+    ? `تنبيه : سيؤدي هذا الإجراء إلى استبدال كامل قاعدة بياناتك المحلية بالبيانات الواردة من "${name}".\n(سيتم حفظ نسخة احتياطية محلية تلقائياً قبل الاستبدال).\n\nهل تريد المتابعة ؟`
+    : `ATTENTION : Cette action va remplacer l'intégralité de votre base de données locale par les données de "${name}".\n(Une sauvegarde automatique de sécurité sera effectuée avant le remplacement).\n\nContinuer ?`;
+
+  if (!confirm(confirmMsg)) return;
+
+  try {
+    const res = await window.electronAPI.syncPullPeer({ ip, port });
+    if (res && res.success) {
+      alert(isAr ? `تم استيراد وتطبيق البيانات بنجاح من "${name}" !` : `Données importées avec succès depuis "${name}" !`);
+      await loadEmployees();
+      await loadHistory();
+      await loadPrintRecords();
+      await refreshDiscoveredPeers(false);
+    } else {
+      alert(isAr ? `خطأ أثناء الاستيراد : ${res?.error || 'فشل'}` : `Erreur lors de l'importation : ${res?.error || 'Échec'}`);
+    }
+  } catch (e) {
+    alert(isAr ? `خطأ : ${e.message}` : `Erreur : ${e.message}`);
+  }
+}
+
+async function pushToPeer(ip, port, name) {
+  const isAr = (currentAppLang === 'ar');
+  const confirmMsg = isAr
+    ? `تنبيه : سيؤدي هذا الإجراء إلى استبدال قاعدة بيانات الجهاز البعيد "${name}" بكامل بياناتك المحلية.\n\nهل تريد المتابعة ؟`
+    : `ATTENTION : Cette action va écraser la base de données du poste distant "${name}" avec toutes vos données locales.\n\nContinuer ?`;
+
+  if (!confirm(confirmMsg)) return;
+
+  try {
+    const res = await window.electronAPI.syncPushPeer({ ip, port });
+    if (res && res.success) {
+      alert(isAr ? `تم إرسال وتطبيق بياناتك المحلية بنجاح على "${name}" !` : `Vos données locales ont été envoyées et appliquées sur "${name}" avec succès !`);
+      await refreshDiscoveredPeers(false);
+    } else {
+      alert(isAr ? `خطأ أثناء الإرسال : ${res?.error || 'فشل'}` : `Erreur lors de l'envoi : ${res?.error || 'Échec'}`);
+    }
+  } catch (e) {
+    alert(isAr ? `خطأ : ${e.message}` : `Erreur : ${e.message}`);
+  }
+}
+
+function openManualPeerModal() {
+  const modal = document.getElementById('modal-manual-sync');
+  const errorEl = document.getElementById('manual-sync-error');
+  if (errorEl) errorEl.style.display = 'none';
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeManualSyncModal() {
+  const modal = document.getElementById('modal-manual-sync');
+  if (modal) modal.style.display = 'none';
+}
+
+async function submitManualPeerConnect() {
+  const isAr = (currentAppLang === 'ar');
+  const ip = document.getElementById('manual-sync-ip')?.value?.trim();
+  const port = Number(document.getElementById('manual-sync-port')?.value) || 41235;
+  const errorEl = document.getElementById('manual-sync-error');
+
+  if (!ip) {
+    if (errorEl) {
+      errorEl.textContent = isAr ? 'يرجى إدخال عنوان IP.' : 'Veuillez saisir une adresse IP.';
+      errorEl.style.display = 'block';
+    }
+    return;
+  }
+
+  const res = await window.electronAPI.syncCheckPeer({ ip, port });
+  if (res && res.success) {
+    closeManualSyncModal();
+    await refreshDiscoveredPeers(false);
+    alert(isAr ? `تم الاتصال بالجهاز "${res.peer.deviceName}" (${ip}:${port}) بنجاح !` : `Appareil "${res.peer.deviceName}" (${ip}:${port}) connecté avec succès !`);
+  } else {
+    if (errorEl) {
+      errorEl.textContent = res?.error || (isAr ? 'تعذر الاتصال بهذا الجهاز على الشبكة.' : 'Impossible de joindre cet appareil.');
+      errorEl.style.display = 'block';
+    }
+  }
 }

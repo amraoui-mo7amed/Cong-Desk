@@ -56,6 +56,11 @@
           <i class="ti ti-history"></i>
           <span class="nav-label" data-i18n="nav_history">Historique</span>
         </button>
+
+        <button class="nav-item" id="nav-sync" onclick="switchAppView('sync')">
+          <i class="ti ti-refresh-dot"></i>
+          <span class="nav-label" data-i18n="nav_sync">Synchronisation</span>
+        </button>
       </nav>
 
       <!-- Bottom of Sidebar: Dedicated Settings Navigation Item & Theme Toggle -->
@@ -64,6 +69,9 @@
           <button class="nav-item nav-settings" id="nav-settings" onclick="switchAppView('settings')">
             <i class="ti ti-settings"></i>
             <span class="nav-label" data-i18n="nav_settings">Paramètres</span>
+          </button>
+          <button class="btn-theme-sidebar btn-lock-sidebar" id="sidebar-lock-btn" onclick="lockAppNow()" title="Verrouiller l'application" style="display: none;">
+            <i class="ti ti-lock"></i>
           </button>
           <button class="btn-theme-sidebar" onclick="toggleAppTheme()" title="Basculer le Thème (Sombre / Clair)">
             <i class="ti ti-moon" id="sidebar-theme-icon"></i>
@@ -260,18 +268,18 @@
       </section>
 
       <!-- ============================================== -->
-      <!-- PAGE 2: HISTORIQUE DES CONGÉS                  -->
+      <!-- PAGE 2: HISTORIQUE DES CONGÉS & IMPRESSIONS    -->
       <!-- ============================================== -->
       <section class="app-page" id="page-history" style="display: none;">
         <div class="page-header-box">
           <div class="page-title-group">
             <i class="ti ti-history" style="color: var(--primary); font-size: 24px;"></i>
             <div>
-              <h2 data-i18n="history_title">Historique des Titres de Congé Émis</h2>
-              <p class="page-sub" data-i18n="history_sub">Registres des titres GRH.22 délivrés aux directeurs avec soldes déduits</p>
+              <h2 data-i18n="history_title">Historique des Congés & Impressions</h2>
+              <p class="page-sub" data-i18n="history_sub">Registres des titres GRH.22 délivrés aux directeurs et traçabilité complète des impressions</p>
             </div>
           </div>
-          <div class="page-actions-group">
+          <div class="page-actions-group" id="leaves-actions-group">
             <button class="btn btn-secondary" onclick="exportHistoryCSV()">
               <i class="ti ti-file-spreadsheet"></i> <span data-i18n="btn_export_csv">Exporter CSV</span>
             </button>
@@ -279,29 +287,84 @@
               <i class="ti ti-trash"></i> <span data-i18n="btn_clear_reg">Vider le Registre</span>
             </button>
           </div>
+          <div class="page-actions-group" id="prints-actions-group" style="display: none;">
+            <button class="btn btn-secondary" onclick="exportPrintHistoryCSV()">
+              <i class="ti ti-file-spreadsheet"></i> <span>Exporter CSV</span>
+            </button>
+            <button class="btn btn-danger-soft" onclick="confirmClearPrintHistory()">
+              <i class="ti ti-trash"></i> <span>Effacer l'Historique</span>
+            </button>
+          </div>
         </div>
 
-        <!-- History Table / Records Container -->
-        <div class="history-table-container">
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th data-i18n="th_date">Date d'Émission</th>
-                <th data-i18n="th_agent">Directeur / Agent</th>
-                <th data-i18n="th_agency">Agence / Wilaya</th>
-                <th data-i18n="th_period">Période de Congé</th>
-                <th data-i18n="th_days">Jours</th>
-                <th data-i18n="th_balance">Nouveau Solde</th>
-                <th data-i18n="th_actions">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="history-records-body">
-              <!-- Dynamically populated -->
-            </tbody>
-          </table>
-          <div class="empty-state-box" id="history-empty-state" style="display: none;">
-            <i class="ti ti-calendar-off" style="font-size: 42px; color: var(--text-dim);"></i>
-            <p data-i18n="history_empty">Aucun titre de congé enregistré dans l'historique pour le moment.</p>
+        <!-- History Navigation Subtabs -->
+        <div class="settings-tabs-bar" style="margin-bottom: 16px;">
+          <button class="settings-tab-btn active" id="htab-btn-leaves" onclick="switchHistorySubtab('leaves')">
+            <i class="ti ti-file-certificate"></i> <span data-i18n="htab_leaves">Titres de Congé</span> (<span id="leave-records-count">0</span>)
+          </button>
+          <button class="settings-tab-btn" id="htab-btn-prints" onclick="switchHistorySubtab('prints')">
+            <i class="ti ti-printer"></i> <span data-i18n="htab_prints">Historique des Impressions</span> (<span id="print-records-count">0</span>)
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: LEAVE RECORDS -->
+        <div id="htab-panel-leaves">
+          <!-- History Table / Records Container -->
+          <div class="history-table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Date d'Émission</th>
+                  <th data-i18n="th_agent">Directeur / Agent</th>
+                  <th data-i18n="th_agency">Agence / Wilaya</th>
+                  <th data-i18n="th_period">Période de Congé</th>
+                  <th data-i18n="th_days">Jours</th>
+                  <th data-i18n="th_balance">Nouveau Solde</th>
+                  <th data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-records-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+            <div class="empty-state-box" id="history-empty-state" style="display: none;">
+              <i class="ti ti-calendar-off" style="font-size: 42px; color: var(--text-dim);"></i>
+              <p data-i18n="history_empty">Aucun titre de congé enregistré dans l'historique pour le moment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: PRINT RECORDS -->
+        <div id="htab-panel-prints" style="display: none;">
+          <div class="table-controls-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap;">
+            <div class="search-input-box" style="flex: 1; max-width: 360px;">
+              <i class="ti ti-search search-icon"></i>
+              <input type="text" id="print-search-input" class="input-ctrl" placeholder="Rechercher une impression (agent, document...)" data-i18n-placeholder="print_search_placeholder" oninput="filterPrintRecords()">
+            </div>
+          </div>
+
+          <div class="history-table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th data-i18n="print_th_date">Date & Heure</th>
+                  <th data-i18n="print_th_agent">Bénéficiaire / Agent</th>
+                  <th data-i18n="print_th_agency">Structure / Wilaya</th>
+                  <th data-i18n="print_th_doctype">Type de Document</th>
+                  <th data-i18n="print_th_target">Cible / Support</th>
+                  <th data-i18n="print_th_period">Période & Jours</th>
+                  <th data-i18n="print_th_status">Statut</th>
+                  <th data-i18n="print_th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="print-records-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+            <div class="empty-state-box" id="print-empty-state" style="display: none;">
+              <i class="ti ti-printer-off" style="font-size: 42px; color: var(--text-dim);"></i>
+              <p data-i18n="print_empty">Aucune impression enregistrée dans la base de données.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -331,6 +394,9 @@
           </button>
           <button class="settings-tab-btn" id="stab-btn-print" onclick="switchSettingsTab('print')">
             <i class="ti ti-printer"></i> <span data-i18n="stab_print">Impression & Calibrage</span>
+          </button>
+          <button class="settings-tab-btn" id="stab-btn-security" onclick="switchSettingsTab('security')">
+            <i class="ti ti-shield-lock"></i> <span data-i18n="stab_security">Sécurité & Accès</span>
           </button>
           <button class="settings-tab-btn" id="stab-btn-about" onclick="switchSettingsTab('about')">
             <i class="ti ti-info-circle"></i> <span data-i18n="stab_about">À Propos</span>
@@ -607,6 +673,41 @@
           </div>
         </div>
 
+        <!-- SETTINGS TAB 4: SECURITY & PASSWORD PROTECTION -->
+        <div class="settings-tab-panel" id="stab-panel-security" style="display: none;">
+          <div class="settings-card">
+            <h3 class="settings-card-title"><i class="ti ti-shield-lock"></i> <span data-i18n="sec_title">Protection par Mot de Passe</span></h3>
+            <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 20px;" data-i18n="sec_desc">
+              Sécurisez l'accès à CongéDesk avec un mot de passe. Lorsqu'activé, l'application se verrouille automatiquement au démarrage et peut être verrouillée à tout moment depuis le menu latéral.
+            </p>
+
+            <div class="settings-action-row" style="padding: 16px; background: var(--glass-surface); border: 1px solid var(--glass-border-subtle); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between;">
+              <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                  <strong style="font-size: 14.5px; color: var(--text-main);" data-i18n="sec_toggle_lbl">Activer la protection par mot de passe</strong>
+                  <span id="security-status-badge" class="badge-status badge-disabled" data-i18n="sec_status_disabled">Désactivé</span>
+                </div>
+                <span style="font-size: 12.5px; color: var(--text-dim);" data-i18n="sec_toggle_desc">
+                  Bloque l'accès à l'application dès l'ouverture jusqu'à la saisie du mot de passe.
+                </span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="security-pwd-toggle" onchange="onSecurityToggleChanged()">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div id="security-actions-box" style="margin-top: 18px; display: none; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-secondary" onclick="openChangePasswordModal()">
+                <i class="ti ti-key"></i> <span data-i18n="sec_btn_change">Changer le mot de passe</span>
+              </button>
+              <button class="btn btn-secondary" onclick="lockAppNow()">
+                <i class="ti ti-lock"></i> <span data-i18n="sec_btn_lock_now">Verrouiller maintenant</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- SETTINGS TAB 3: ABOUT (CLEAN CNAS OFFICIAL INFO) -->
         <div class="settings-tab-panel" id="stab-panel-about" style="display: none;">
           
@@ -637,6 +738,118 @@
 
         </div>
 
+      </section>
+
+      <!-- ============================================== -->
+      <!-- PAGE 4: LOCAL NETWORK SYNC (SYNCHRONISATION)   -->
+      <!-- ============================================== -->
+      <section class="app-page" id="page-sync" style="display: none;">
+        <div class="page-header-box">
+          <div class="page-title-group">
+            <i class="ti ti-refresh-dot" style="color: var(--primary); font-size: 26px;"></i>
+            <div>
+              <h2 data-i18n="sync_title">Synchronisation Réseau Local (LAN)</h2>
+              <p class="page-sub" data-i18n="sync_sub">Partage et synchronisation en direct des bases de données CongéDesk entre ordinateurs du même réseau</p>
+            </div>
+          </div>
+          <div class="page-actions-group">
+            <button class="btn btn-secondary" onclick="openManualPeerModal()">
+              <i class="ti ti-network"></i> <span data-i18n="sync_btn_manual">Connexion Manuelle (IP)</span>
+            </button>
+            <button class="btn btn-primary" id="btn-sync-discover" onclick="refreshDiscoveredPeers(true)">
+              <i class="ti ti-refresh" id="sync-refresh-icon"></i> <span data-i18n="sync_btn_discover">Rechercher les Appareils</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Local Machine Card -->
+        <div class="sync-my-device-card">
+          <div class="sync-my-device-header">
+            <div class="sync-my-icon-box">
+              <i class="ti ti-device-desktop"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+                <span class="sync-my-badge" data-i18n="sync_my_badge">Mon Appareil (Cette Machine)</span>
+                <span class="badge-status badge-enabled" style="font-size: 11px;"><span class="pulse-dot"></span><span data-i18n="sync_status_host">Hôte Actif</span></span>
+              </div>
+              <h3 id="sync-my-name" style="margin: 2px 0 6px 0; font-size: 17px; font-weight: 800; color: var(--text-main);">Chargement...</h3>
+              <div class="sync-chips-row">
+                <span class="sync-chip"><i class="ti ti-wifi"></i> <span id="sync-my-ip-label">IP:</span> <strong id="sync-my-ip-val">--</strong></span>
+                <span class="sync-chip"><i class="ti ti-server"></i> <span data-i18n="sync_chip_port">Port:</span> <strong id="sync-my-port-val">41235</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="sync-my-stats-grid">
+            <div class="sync-stat-item">
+              <span class="sync-stat-label" data-i18n="sync_my_stat_emp">Directeurs / Employés</span>
+              <span class="sync-stat-val" id="sync-my-stat-emp">0</span>
+            </div>
+            <div class="sync-stat-item">
+              <span class="sync-stat-label" data-i18n="sync_my_stat_leaves">Titres de Congé</span>
+              <span class="sync-stat-val" id="sync-my-stat-leaves">0</span>
+            </div>
+            <div class="sync-stat-item">
+              <span class="sync-stat-label" data-i18n="sync_my_stat_prints">Impressions Enregistrées</span>
+              <span class="sync-stat-val" id="sync-my-stat-prints">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discovered Peers Section Header -->
+        <div class="sync-section-title">
+          <div class="sync-section-heading">
+            <i class="ti ti-wifi" style="color: var(--primary); font-size: 18px;"></i>
+            <h3 data-i18n="sync_detected_title">Appareils CongéDesk Détectés sur le Réseau</h3>
+            <span class="badge-count" id="sync-peer-count-badge">0</span>
+          </div>
+          <div class="sync-section-hint">
+            <span class="pulse-dot"></span>
+            <span data-i18n="sync_auto_hint">Découverte automatique active via UDP & HTTP</span>
+          </div>
+        </div>
+
+        <!-- Peer Devices List Grid -->
+        <div id="sync-peers-container" class="sync-peers-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Redesigned Liquid Glass Empty State Scanner Card -->
+        <div class="sync-empty-scanner-card" id="sync-peers-empty" style="display: none;">
+          <div class="radar-pulse-box">
+            <div class="radar-ring ring-1"></div>
+            <div class="radar-ring ring-2"></div>
+            <div class="radar-ring ring-3"></div>
+            <div class="radar-center-icon">
+              <i class="ti ti-device-laptop-off"></i>
+            </div>
+          </div>
+
+          <h3 class="sync-empty-title" data-i18n="sync_empty_title">Aucun autre appareil CongéDesk détecté</h3>
+          <p class="sync-empty-desc" data-i18n="sync_empty_desc">
+            Pour synchroniser vos données en direct, ouvrez CongéDesk sur un autre ordinateur connecté au même réseau local (Wi-Fi ou câble Ethernet).
+          </p>
+
+          <div class="sync-tips-box">
+            <div class="sync-tip-row">
+              <i class="ti ti-check-circle" style="color: var(--primary);"></i>
+              <span data-i18n="sync_tip_1">Vérifiez que CongéDesk est lancé sur le second poste</span>
+            </div>
+            <div class="sync-tip-row">
+              <i class="ti ti-check-circle" style="color: var(--primary);"></i>
+              <span data-i18n="sync_tip_2">Les postes doivent être connectés au même réseau local</span>
+            </div>
+          </div>
+
+          <div class="sync-empty-actions">
+            <button class="btn btn-secondary btn-lg" onclick="refreshDiscoveredPeers(true)">
+              <i class="ti ti-refresh" id="sync-retry-icon"></i> <span data-i18n="sync_btn_retry">Relancer la recherche</span>
+            </button>
+            <button class="btn btn-primary btn-lg" onclick="openManualPeerModal()">
+              <i class="ti ti-plus"></i> <span data-i18n="sync_btn_add_ip">Ajouter par Adresse IP</span>
+            </button>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -1186,6 +1399,131 @@
         <button type="button" class="btn btn-primary" onclick="saveCalibrationModalSettings()">
           <i class="ti ti-check"></i> <span data-i18n="btn_save">Enregistrer</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- FULLSCREEN APP LOCK OVERLAY                    -->
+  <!-- ============================================== -->
+  <div id="app-lock-screen" class="app-lock-screen" style="display: none;">
+    <div class="lock-screen-box">
+      <div class="lock-avatar-emblem">
+        <img src="../assets/logo.png" alt="CNAS CongéDesk" class="lock-logo-img">
+      </div>
+      <h2 class="lock-title" data-i18n="lock_title">CongéDesk — Accès Sécurisé</h2>
+      <p class="lock-subtitle" data-i18n="lock_sub">Veuillez saisir votre mot de passe pour déverrouiller l'application</p>
+
+      <div class="lock-input-group">
+        <i class="ti ti-lock lock-input-icon"></i>
+        <input type="password" id="lock-input-pwd" class="lock-input" placeholder="Entrez le mot de passe..." data-i18n-placeholder="lock_placeholder" onkeydown="onLockInputKey(event)">
+        <button class="lock-btn-submit" onclick="submitUnlockApp()" title="Déverrouiller">
+          <i class="ti ti-arrow-right"></i>
+        </button>
+      </div>
+
+      <div id="lock-error-msg" class="lock-error" style="display: none;"></div>
+      <div class="lock-footer-info">
+        <span data-i18n="about_org_name">Caisse Nationale des Assurances Sociales (CNAS)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: SET / CHANGE PASSWORD                   -->
+  <!-- ============================================== -->
+  <div id="modal-password-dialog" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="ti ti-shield-lock" style="color: var(--primary); font-size: 20px;"></i>
+          <h3 id="modal-pwd-title" style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;" data-i18n="modal_pwd_title">Définir un mot de passe</h3>
+        </div>
+        <button type="button" class="btn-theme-sidebar" onclick="closePasswordModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" style="padding: 0 0 16px 0;">
+        <p id="modal-pwd-desc" style="font-size: 13px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.45;" data-i18n="modal_pwd_desc">
+          Entrez un mot de passe pour protéger le démarrage et l'accès à CongéDesk.
+        </p>
+
+        <div id="modal-pwd-old-field" class="form-field" style="display: none; margin-bottom: 14px;">
+          <label style="font-weight: 700; font-size: 12.5px; margin-bottom: 6px; display: block;" data-i18n="modal_pwd_old_lbl">Mot de passe actuel</label>
+          <input type="password" id="modal-pwd-old" class="input-ctrl" placeholder="Entrez le mot de passe actuel" data-i18n-placeholder="modal_pwd_old_ph">
+        </div>
+
+        <div class="form-field" id="modal-pwd-new-group" style="margin-bottom: 14px;">
+          <label id="modal-pwd-new-label" style="font-weight: 700; font-size: 12.5px; margin-bottom: 6px; display: block;" data-i18n="modal_pwd_new_lbl">Nouveau mot de passe</label>
+          <input type="password" id="modal-pwd-new" class="input-ctrl" placeholder="Entrez votre mot de passe" data-i18n-placeholder="modal_pwd_new_ph">
+        </div>
+
+        <div id="modal-pwd-confirm-field" class="form-field" style="margin-bottom: 10px;">
+          <label style="font-weight: 700; font-size: 12.5px; margin-bottom: 6px; display: block;" data-i18n="modal_pwd_confirm_lbl">Confirmer le mot de passe</label>
+          <input type="password" id="modal-pwd-confirm" class="input-ctrl" placeholder="Retapez le mot de passe" data-i18n-placeholder="modal_pwd_confirm_ph">
+        </div>
+
+        <div id="modal-pwd-error" class="lock-error" style="display: none; margin-top: 10px;"></div>
+      </div>
+      <div class="modal-footer" style="padding: 12px 0 0 0; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--glass-border-subtle);">
+        <button type="button" class="btn btn-secondary" onclick="closePasswordModal()" data-i18n="btn_cancel">Annuler</button>
+        <button type="button" class="btn btn-primary" id="modal-pwd-submit-btn" onclick="submitPasswordModal()">
+          <i class="ti ti-check"></i> <span id="modal-pwd-btn-text" data-i18n="btn_save">Valider</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: MANUAL IP SYNC                          -->
+  <!-- ============================================== -->
+  <div id="modal-manual-sync" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 450px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="ti ti-network" style="color: var(--primary); font-size: 20px;"></i>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;" data-i18n="sync_modal_manual_title">Connexion Manuelle par IP</h3>
+        </div>
+        <button type="button" class="btn-theme-sidebar" onclick="closeManualSyncModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" style="padding: 0 0 16px 0;">
+        <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.45;" data-i18n="sync_modal_manual_desc">
+          Saisissez l'adresse IP locale de l'autre poste CongéDesk pour vous y connecter directement sans passer par la détection automatique UDP.
+        </p>
+        <div class="form-field" style="margin-bottom: 14px;">
+          <label style="font-weight: 700; font-size: 12.5px; margin-bottom: 6px; display: block;" data-i18n="sync_modal_ip_label">Adresse IP Locale (ex: 192.168.1.50)</label>
+          <input type="text" id="manual-sync-ip" class="input-ctrl" placeholder="192.168.1.xxx">
+        </div>
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label style="font-weight: 700; font-size: 12.5px; margin-bottom: 6px; display: block;" data-i18n="sync_modal_port_label">Port (par défaut: 41235)</label>
+          <input type="number" id="manual-sync-port" class="input-ctrl" value="41235">
+        </div>
+        <div id="manual-sync-error" class="lock-error" style="display: none; margin-top: 10px;"></div>
+      </div>
+      <div class="modal-footer" style="padding: 12px 0 0 0; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--glass-border-subtle);">
+        <button type="button" class="btn btn-secondary" onclick="closeManualSyncModal()" data-i18n="btn_cancel">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="submitManualPeerConnect()">
+          <i class="ti ti-plug"></i> <span data-i18n="sync_modal_btn_connect">Se Connecter</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: PRINT DETAILS RECEIPT                   -->
+  <!-- ============================================== -->
+  <div id="modal-print-details" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 640px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="ti ti-printer" style="color: var(--primary); font-size: 20px;"></i>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;" data-i18n="print_det_title">Détails Complets de l'Impression</h3>
+        </div>
+        <button type="button" class="btn-theme-sidebar" onclick="closePrintDetailsModal()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" id="modal-print-details-content" style="padding: 0 0 16px 0; max-height: 68vh; overflow-y: auto;">
+        <!-- Filled dynamically -->
+      </div>
+      <div class="modal-footer" style="padding: 12px 0 0 0; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--glass-border-subtle);">
+        <button type="button" class="btn btn-secondary" onclick="closePrintDetailsModal()" data-i18n="btn_cancel">Fermer</button>
       </div>
     </div>
   </div>

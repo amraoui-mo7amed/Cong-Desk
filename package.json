@@ -1,12 +1,13 @@
 {
   "name": "congedesk",
   "productName": "CongéDesk",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Application Electron de gestion des congés et remplissage du formulaire CNAS GRH.22",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
+    "dev": "electron .",
     "build:x64": "electron-builder --win --x64",
     "build:ia32": "electron-builder --win --ia32 --config.electronVersion=43.2.0"
   },
@@ -28,6 +29,7 @@
       "main.js",
       "preload.js",
       "db.js",
+      "sync.js",
       "data/directors_seed.json",
       "renderer/**/*",
       "resources/**/*",

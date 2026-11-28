@@ -15,5 +15,28 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openFileFolder: (path) => ipcRenderer.invoke('open-file-folder', path),
   seedSampleData: () => ipcRenderer.invoke('seed-sample-data'),
   seedDirectorsData: () => ipcRenderer.invoke('seed-sample-data'),
-  clearAllData: () => ipcRenderer.invoke('clear-all-data')
+  clearAllData: () => ipcRenderer.invoke('clear-all-data'),
+
+  // Security & Password Protection
+  getSecuritySettings: () => ipcRenderer.invoke('get-security-settings'),
+  verifyPassword: (password) => ipcRenderer.invoke('verify-password', password),
+  setPassword: (password) => ipcRenderer.invoke('set-password', password),
+  changePassword: (data) => ipcRenderer.invoke('change-password', data),
+  togglePassword: (data) => ipcRenderer.invoke('toggle-password', data),
+
+  // Print Records
+  getPrintRecords: () => ipcRenderer.invoke('get-print-records'),
+  savePrintRecord: (record) => ipcRenderer.invoke('save-print-record', record),
+  deletePrintRecord: (id) => ipcRenderer.invoke('delete-print-record', id),
+  clearPrintRecords: () => ipcRenderer.invoke('clear-print-records'),
+
+  // Local Network Sync
+  syncGetMyInfo: () => ipcRenderer.invoke('sync-get-my-info'),
+  syncGetPeers: () => ipcRenderer.invoke('sync-get-peers'),
+  syncCheckPeer: (options) => ipcRenderer.invoke('sync-check-peer', options),
+  syncWithPeer: (options) => ipcRenderer.invoke('sync-with-peer', options),
+  syncPullPeer: (options) => ipcRenderer.invoke('sync-pull-peer', options),
+  syncPushPeer: (options) => ipcRenderer.invoke('sync-push-peer', options),
+  syncRefreshBroadcast: () => ipcRenderer.invoke('sync-refresh-broadcast')
 });
+

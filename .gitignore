@@ -3,3 +3,6 @@ dist/
 .gemini/
 *.log
 scratch/
+data/device_id.txt
+data/congedesk_backup_*.sqlite
+BUGS/

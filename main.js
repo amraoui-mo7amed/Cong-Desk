@@ -39,6 +39,11 @@ app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   createWindow();
 
+  // Start LAN Sync Service
+  syncService.start().catch(err => {
+    console.error('Error starting sync service:', err);
+  });
+
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
@@ -48,8 +53,13 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
+app.on('will-quit', () => {
+  syncService.stop();
+});
+
 // SQLite Database Module (data/congedesk.sqlite)
 const db = require('./db.js');
+const syncService = require('./sync.js');
 
 // IPC Handlers - Backed by SQLite
 ipcMain.handle('get-employees', async () => {
@@ -145,7 +155,7 @@ ipcMain.handle('clear-all-data', async () => {
 });
 
 // Print Document (Direct system printer)
-ipcMain.handle('print-document', async (event, { htmlContent, dataOnly = false, pageSize }) => {
+ipcMain.handle('print-document', async (event, { htmlContent, dataOnly = false, pageSize, printRecord }) => {
   try {
     const printWindow = new BrowserWindow({
       show: false,
@@ -172,6 +182,17 @@ ipcMain.handle('print-document', async (event, { htmlContent, dataOnly = false, 
 
       printWindow.webContents.print(printOpts, (success, failureReason) => {
         printWindow.close();
+        if (printRecord) {
+          try {
+            db.savePrintRecord({
+              ...printRecord,
+              output_target: 'Imprimante Système',
+              status: success ? 'success' : 'failed'
+            });
+          } catch (e) {
+            console.error('Error auto-saving print record:', e);
+          }
+        }
         if (success) {
           resolve({ success: true });
         } else {
@@ -186,7 +207,7 @@ ipcMain.handle('print-document', async (event, { htmlContent, dataOnly = false, 
 });
 
 // Save to PDF using printToPDF
-ipcMain.handle('save-pdf', async (event, { htmlContent, defaultName, dataOnly = false, pageSize }) => {
+ipcMain.handle('save-pdf', async (event, { htmlContent, defaultName, dataOnly = false, pageSize, printRecord }) => {
   try {
     const printWindow = new BrowserWindow({
       show: false,
@@ -224,6 +245,19 @@ ipcMain.handle('save-pdf', async (event, { htmlContent, defaultName, dataOnly = 
     }
 
     fs.writeFileSync(filePath, pdfBuffer);
+
+    if (printRecord) {
+      try {
+        db.savePrintRecord({
+          ...printRecord,
+          output_target: `Fichier PDF (${filePath})`,
+          status: 'success'
+        });
+      } catch (e) {
+        console.error('Error auto-saving print record in save-pdf:', e);
+      }
+    }
+
     return { success: true, filePath };
   } catch (err) {
     console.error('Save PDF error:', err);
@@ -304,6 +338,38 @@ ipcMain.handle('fill-pdf-direct', async (event, formData) => {
     if (canceled || !filePath) return { success: false, canceled: true };
 
     fs.writeFileSync(filePath, filledPdfBytes);
+
+    try {
+      db.savePrintRecord({
+        document_type: 'Titre Officiel Rempli (pdf-lib)',
+        employee_id: formData.employeeId || null,
+        agent_name: formData.agent_name || '',
+        agency: formData.agency || '',
+        code_wilaya: formData.code_wilaya || '',
+        grade: formData.grade || '',
+        service: formData.service || '',
+        leave_days: Number(formData.leave_days || 0),
+        dep_date: formData.dep ? `${formData.dep.d1 || ''}${formData.dep.d2 || ''}/${formData.dep.m1 || ''}${formData.dep.m2 || ''}/20${formData.dep.y1 || ''}${formData.dep.y2 || ''}` : '',
+        ret_date: formData.ret ? `${formData.ret.d1 || ''}${formData.ret.d2 || ''}/${formData.ret.m1 || ''}${formData.ret.m2 || ''}/20${formData.ret.y1 || ''}${formData.ret.y2 || ''}` : '',
+        leave_address: formData.leave_address || '',
+        location: formData.location || '',
+        sign_date: formData.date || '',
+        director: formData.director || '',
+        prev_balance: Number(formData.prev_balance || 0),
+        cur_entitlement: Number(formData.cur_entitlement || 0),
+        tot_entitlement: Number(formData.tot_entitlement || 0),
+        leave_granted: Number(formData.leave_granted || 0),
+        new_balance: Number(formData.new_balance || 0),
+        paper_feed: 'official_140x220',
+        page_size: '140x220',
+        data_only: 0,
+        output_target: `Fichier PDF (${filePath})`,
+        status: 'success'
+      });
+    } catch (e) {
+      console.error('Error auto-saving print record in fill-pdf-direct:', e);
+    }
+
     return { success: true, filePath };
   } catch (err) {
     console.error('Fill PDF Direct error:', err);
@@ -317,4 +383,164 @@ ipcMain.handle('open-file-folder', async (event, targetPath) => {
     return { success: true };
   }
   return { success: false };
+});
+
+// ====================================================
+// SECURITY & PASSWORD IPC HANDLERS
+// ====================================================
+ipcMain.handle('get-security-settings', async () => {
+  try {
+    return db.getSecuritySettings();
+  } catch (err) {
+    console.error('get-security-settings error:', err);
+    return { passwordEnabled: false, hasPassword: false };
+  }
+});
+
+ipcMain.handle('verify-password', async (event, password) => {
+  try {
+    return db.verifyPassword(password);
+  } catch (err) {
+    console.error('verify-password error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('set-password', async (event, password) => {
+  try {
+    return db.setPassword(password);
+  } catch (err) {
+    console.error('set-password error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('change-password', async (event, { oldPassword, newPassword }) => {
+  try {
+    return db.changePassword(oldPassword, newPassword);
+  } catch (err) {
+    console.error('change-password error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('toggle-password', async (event, { enabled, password }) => {
+  try {
+    return db.togglePassword(enabled, password);
+  } catch (err) {
+    console.error('toggle-password error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+// ====================================================
+// PRINT RECORDS IPC HANDLERS
+// ====================================================
+ipcMain.handle('get-print-records', async () => {
+  try {
+    return db.getPrintRecords();
+  } catch (err) {
+    console.error('get-print-records error:', err);
+    return [];
+  }
+});
+
+ipcMain.handle('save-print-record', async (event, record) => {
+  try {
+    return db.savePrintRecord(record);
+  } catch (err) {
+    console.error('save-print-record error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('delete-print-record', async (event, id) => {
+  try {
+    return db.deletePrintRecord(id);
+  } catch (err) {
+    console.error('delete-print-record error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('clear-print-records', async () => {
+  try {
+    return db.clearPrintRecords();
+  } catch (err) {
+    console.error('clear-print-records error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+// ====================================================
+// LAN DATABASE SYNC IPC HANDLERS
+// ====================================================
+ipcMain.handle('sync-get-my-info', async () => {
+  try {
+    return {
+      deviceId: syncService.deviceId,
+      deviceName: syncService.deviceName,
+      httpPort: syncService.httpPort,
+      ips: syncService.getLocalIPs(),
+      stats: db.getDatabaseStats()
+    };
+  } catch (err) {
+    console.error('sync-get-my-info error:', err);
+    return null;
+  }
+});
+
+ipcMain.handle('sync-get-peers', async () => {
+  try {
+    return await syncService.getDiscoveredPeers();
+  } catch (err) {
+    console.error('sync-get-peers error:', err);
+    return [];
+  }
+});
+
+ipcMain.handle('sync-check-peer', async (event, { ip, port }) => {
+  try {
+    return await syncService.checkManualPeer(ip, port);
+  } catch (err) {
+    console.error('sync-check-peer error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('sync-with-peer', async (event, { ip, port }) => {
+  try {
+    return await syncService.syncWithPeer(ip, port);
+  } catch (err) {
+    console.error('sync-with-peer error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('sync-pull-peer', async (event, { ip, port }) => {
+  try {
+    return await syncService.pullFromPeer(ip, port);
+  } catch (err) {
+    console.error('sync-pull-peer error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('sync-push-peer', async (event, { ip, port }) => {
+  try {
+    return await syncService.pushToPeer(ip, port);
+  } catch (err) {
+    console.error('sync-push-peer error:', err);
+    return { success: false, error: err.message };
+  }
+});
+
+ipcMain.handle('sync-refresh-broadcast', async () => {
+  try {
+    syncService.sendBroadcast('DISCOVER');
+    return { success: true };
+  } catch (err) {
+    console.error('sync-refresh-broadcast error:', err);
+    return { success: false, error: err.message };
+  }
 });
